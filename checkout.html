@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout - STYLOFIT AI</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background-image: url('images/checkou.jpg');
+      background-position: center;
+      background-size: cover;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+    }
+    .checkout-container {
+      margin: 40px auto;
+      /* margin-left: 200px; */
+      margin-top: 50px;
+      max-width: 500px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+    .checkout-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-top: 5px;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background-color: #3399cc;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #2d89b3;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      <img src="images/logo.png" alt="Logo"> STYLOFIT <span>AI</span>
+    </a>
+    <nav class="nav-right">
+      <a href="index.html">Home</a>
+      <a href="#">Orders</a>
+      <a href="cart.html">Cart 🛒</a>
+    </nav>
+  </header>
+
+  <div class="checkout-container">
+    <h2>Checkout</h2>
+    <form id="checkoutForm">
+      <label for="name">Name:</label>
+      <input type="text" id="name" required>
+
+      <label for="address">Address:</label>
+      <textarea id="address" rows="3" required></textarea>
+
+      <label for="paymentMethod">Payment Method:</label>
+      <select id="paymentMethod" required>
+        <option value="cash">Cash on Delivery</option>
+      </select>
+
+      <button type="submit">Place Order</button>
+    </form>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 StyloFit AI | Powered by Students 💻</p>
+  </footer>
+
+
+  <script>
+    document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+  
+      let orders = JSON.parse(localStorage.getItem("orders")) || [];
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  
+      cart.forEach(item => {
+        orders.push({
+          name: item.name,
+                     // ✅ added
+          total: item.price ,
+          image: item.image,
+          date: new Date().toLocaleDateString(),
+          status: "Cash on Delivery",
+          
+        });
+      });
+  
+      localStorage.setItem("orders", JSON.stringify(orders));
+      localStorage.removeItem("cart");
+  
+      alert("Order placed successfully!🥳");
+      window.location.href = "index.html";
+    });
+  </script>
+  
+</body>
+</html> 
+
+
+
+

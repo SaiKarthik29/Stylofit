@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order Success | StylofitAI</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background: url('images/bg.jpg') no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .success-container {
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0px 10px 25px rgba(0,0,0,0.2);
+      text-align: center;
+      animation: slideUp 0.6s ease;
+    }
+    .success-container h1 {
+      color: #28a745;
+      font-size: 2.5rem;
+    }
+    .success-container p {
+      margin: 15px 0;
+      color: #333;
+      font-size: 1.1rem;
+    }
+    .order-details {
+      margin-top: 20px;
+      text-align: left;
+      font-size: 1rem;
+    }
+    .continue-btn {
+      margin-top: 25px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .continue-btn:hover {
+      background-color: #0056b3;
+    }
+    @keyframes slideUp {
+      from {
+        transform: translateY(50px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="success-container">
+  <h1>🎉 Order Placed!</h1>
+  <p>Thank you for shopping with us.</p>
+
+  <div class="order-details">
+    <p><strong>Order ID:</strong> #SF2025</p>
+    <p><strong>Payment:</strong> Cash on Delivery</p>
+    <p><strong>Date:</strong> 26/04/2025</p>
+  </div>
+
+  <a href="index.html" class="continue-btn">Continue Shopping</a>
+</div>
+<script src="orders.js"></script>
+
+</body>
+</html>

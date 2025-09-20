@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StyloFit AI</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+  <script src="products.js" defer></script>
+  <style>
+    .logo {
+      display: flex;
+      align-items: center;
+      font-weight: bold;
+      font-size: 1.6rem;
+    }
+    .logo img {
+      height: 40px;
+      margin-right: 10px;
+      border-radius: 8px;
+    }
+    @media (max-width: 600px) {
+      .logo {
+        font-size: 1.2rem;
+      }
+      .logo img {
+        height: 30px;
+      }
+    }
+    .category-buttons {
+      display: flex;
+      justify-content: center;
+      
+    }
+    .filter-btn {
+      background-color: #383434;
+      color: white;
+      border: none;
+      padding: 8px 18px;
+      margin: 5px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Splash Screen -->
+<div id="splash-screen">
+  <video autoplay muted playsinline id="intro-video">
+    <source src="images/logo-intro.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+</div>
+
+
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      <img src="images/logo.png" alt="Logo"> STYLOFIT <span>AI</span>
+    </a>
+    
+    <nav class="nav-right">
+      <a href="login.html" id="loginLink">Login</a>
+      <a href="orders.html">Orders</a>
+      <a href="cart.html">Cart 🛒</a>
+      <a href="#" id="logoutBtn">Logout</a>
+    </nav>
+  </header>
+
+  <section class="carousel">
+    <div class="slides">
+      <img src="images/banner1.jpg" class="slide active" alt="Banner 1">
+      <img src="images/banner2.jpg" class="slide" alt="Banner 2">
+      <img src="images/banner3.jpg" class="slide" alt="Banner 3">
+    </div>
+  </section>
+
+  <section class="deal-timer">
+    <h3>🎉 Limited Time Deal</h3>
+    <p id="timer">Loading...</p>
+  </section>
+
+  <div class="category-buttons">
+  <button class="filter-btn" data-category="all">All</button>
+  <button class="filter-btn" data-category="men">Men</button>
+  <button class="filter-btn" data-category="women">Women</button>
+  <button class="filter-btn" data-category="pant">Pant</button>
+  </div>
+
+
+  <div class="container">
+    <main class="product-area">
+      
+
+      <!-- Example Product Card -->
+      
+
+      <div class="product-card" data-category="men" onclick="viewProduct('tshirt1')">
+      <img src="images/tshirt1.jpg" alt="Shirt" />
+      <h4>Premium Tshirt</h4>
+      <div class="rating">⭐ 4.5 | 1,900</div>
+      <p class="price">₹1200</p>
+      <button onclick="addToCart('Premium Tshirt', 1200, 'images/tshirt1.jpg'); event.stopPropagation();">Add to Cart</button>
+      </div> 
+
+      
+      <div class="product-card" data-category="men" onclick="viewProduct('tshirt2')">
+        <img src="images/tshirt2.jpg" alt="Shirt" />
+        <h4>TreeScape Shirt</h4>
+        <div class="rating">⭐ 4.4 | 1,800</div>
+        <p class="price">₹1000</p>
+        <button onclick="addToCart('TreeScape Shirt', 1000, 'images/tshirt2.jpg'); event.stopPropagation();">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-category="men" onclick="viewProduct('tshirt3')">
+        <img src="images/tshirt3.jpg" alt="Shirt" />
+        <h4>Tshirt</h4>
+        <div class="rating">⭐ 3.9 | 1,300</div>
+        <p class="price">₹800</p>
+        <button onclick="addToCart('Tshirt', 800, 'images/tshirt3.jpg'); event.stopPropagation();">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-category="men" onclick="viewProduct('tshirt4')">
+        <img src="images/tshirt4.jpg" alt="Shirt" />
+        <h4>Summer Tshirt</h4>
+        <div class="rating">⭐ 4.8 | 1,550</div>
+        <p class="price">₹1500</p>
+        <button onclick="addToCart('Summer Tshirt', 1500, 'images/tshirt4.jpg'); event.stopPropagation();">Add to Cart</button>
+      </div>
+
+      
+      <div class="product-card" data-category="men" onclick="viewProduct('shirt1')">
+        <img src="images/shirt1.jpg" alt="Shirt" />
+        <h4>Premium Green Sweat Shirt</h4>
+        <div class="rating">⭐ 4.9 | 1,900</div>
+        <p class="price">₹2299</p>
+        <button onclick="addToCart('Premium Green Sweat Shirt', 2299, 'images/shirt1.jpg'); event.stopPropagation();">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-category="men" onclick="viewProduct('shirt2')">
+        <img src="images/shirt2.jpg" alt="shirt"/>
+        <h4>Luxury Tshirt</h4>
+        <div class="rating">⭐ 4.8 | 1,800</div>
+        <p class="price">₹2100</p>
+        <button onclick="addToCart('Luxury Tshirt',2100,'images/shirt2.jpg');event.stopPropagation();">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-category="women" onclick="viewProduct('womenshirt1')">
+        <img src="images/womenshirt1.jpg" alt="shirt"/>
+        <h4>Formal Blazer</h4>
+        <div class="rating">⭐ 5.0 | 2,000</div>
+        <p class="price">₹3000</p>
+        <button onclick="addToCart('Formal Blazer',3000,'images/womenshirt1.jpg');event.stopPropagation();">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-category="women" onclick="viewProduct('womenshirt2')">
+        <img src="images/womenshirt2.jpg" alt="shirt"/>
+        <h4>Grey Luxe</h4>
+        <div class="rating">⭐ 4.9 | 1,900</div>
+        <p class="price">₹2400</p>
+        <button onclick="addToCart('Grey Luxe',2400,'images/womenshirt2.jpg');event.stopPropagation();">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-category="women" onclick="viewProduct('womenshirt3')">
+        <img src="images/womenshirt3.jpg" alt="shirt"/>
+        <h4>Red CheckShirt</h4>
+        <div class="rating">⭐ 4.4| 1,200</div>
+        <p class="price">₹1400</p>
+        <button onclick="addToCart('Red CheckShirt',1400,'images/womenshirt3.jpg');event.stopPropagation();">Add to Cart</button>
+      </div>
+      <div class="product-card" data-category="women" onclick="viewProduct('womenpant1')">
+        <img src="images/womenpant1.jpg" alt="shirt"/>
+        <h4>Crema</h4>
+        <div class="rating">⭐ 4.9| 1,900</div>
+        <p class="price">₹2400</p>
+        <button onclick="addToCart('Crema',2400,'images/womenpant1.jpg');event.stopPropagation();">Add to Cart</button>
+      </div>
+      <div class="product-card" data-category="women" onclick="viewProduct('womenpant2')">
+        <img src="images/womenpant2.jpg" alt="shirt"/>
+        <h4>DenimDrip</h4>
+        <div class="rating">⭐ 4.7 | 1,600</div>
+        <p class="price">₹1900</p>
+        <button onclick="addToCart('DenimDrip',2400,'images/womenpant2.jpg');event.stopPropagation();">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-category="pant" onclick="viewProduct('pant1')">
+        <img src="images/pant1.jpg" alt="Shirt" />
+        <h4>Black Cargo</h4>
+        <div class="rating">⭐ 4.2 | 1,300</div>
+        <p class="price">₹1999</p>
+        <button onclick="addToCart('Black Cargo', 1999, 'images/pant1.jpg'); event.stopPropagation();">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-category="pant" onclick="viewProduct('pant2')">
+        <img src="images/pant2.jpg" alt="Shirt" />
+        <h4>Dusk</h4>
+        <div class="rating">⭐ 4.4 | 1,700</div>
+        <p class="price">₹1599</p>
+        <button onclick="addToCart('Dusk', 1599, 'images/pant2.jpg'); event.stopPropagation();">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-category="pant" onclick="viewProduct('pant3')">
+        <img src="images/pant3.jpg" alt="Shirt" />
+        <h4>TrimLine</h4>
+        <div class="rating">⭐ 3.9 | 1,000</div>
+        <p class="price">₹799</p>
+        <button onclick="addToCart('TrimLine', 799, 'images/pant3.jpg'); event.stopPropagation();">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-category="pant" onclick="viewProduct('pant4')">
+        <img src="images/pant4.jpg" alt="Shirt" />
+        <h4>TaperX</h4>
+        <div class="rating">⭐ 4.3 | 1,200</div>
+        <p class="price">₹999</p>
+        <button onclick="addToCart('Premium pant', 999, 'images/pant4.jpg'); event.stopPropagation();">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-category="pant" onclick="viewProduct('pant5')">
+        <img src="images/pant5.jpg" alt="Shirt" />
+        <h4>FogRunner</h4>
+        <div class="rating">⭐ 4.5 | 1,200</div>
+        <p class="price">₹799</p>
+        <button onclick="addToCart('Premium pant', 799, 'images/pant5.jpg'); event.stopPropagation();">Add to Cart</button>
+      </div>
+
+    </main>
+  </div>
+
+  <footer>
+    <p style="background-color: rgb(43, 39, 39); color: white; bottom: 0;  ">&copy; 2025 StyloFit AI | Powered by Students 💻</p>
+  </footer>
+
+  <script src="products.js"></script>
+  <script src="script.js" defer></script>
+
+
+  <script>
+  
+  window.addEventListener('DOMContentLoaded', () => {
+    const splash = document.getElementById('splash-screen');
+    const introVideo = document.getElementById('intro-video');
+
+    setTimeout(() => {
+      splash.classList.add('fade-out');
+
+      const chatbot = document.getElementById('chatbot-container');
+      chatbot.style.display = 'block';
+    }, 3500); 
+  });
+</script>
+
+<script>
+  
+  const user = JSON.parse(localStorage.getItem("user"));
+  const loginLink = document.getElementById("loginLink");
+  const logoutBtn = document.getElementById("logoutBtn");
+
+  if (user) {
+    loginLink.style.display = "none";
+    logoutBtn.style.display = "inline";
+  }
+
+  logoutBtn.addEventListener("click", () => {
+    localStorage.removeItem("user");
+    alert("Logged out successfully.");
+    window.location.href = "index.html";
+  });
+</script>
+
+
+<div id="chatbot-container" style="display: none;">
+  <button id="chatbot-toggle">
+    <img src="images/robot.png" alt="chatbot" />
+  </button>
+  <div id="chatbot-box">
+    <div id="chatbot-header">StyloFit Assistant 🤖</div>
+    <div id="chatbot-messages"></div>
+    <input type="text" id="chatbot-input" placeholder="Ask me something..." />
+  </div>
+</div>
+</body>
+</html>     

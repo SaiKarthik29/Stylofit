@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Cart - StyloFitAI</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    a { text-decoration: none; color: #222; }
+    body { font-family: Arial, sans-serif; }
+    .cart-container {
+      max-width: 1000px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #f9f9f9;
+      border-radius: 10px;
+    }
+    .cart-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      border-bottom: 1px solid #ddd;
+      padding: 15px 0;
+    }
+    .cart-item img {
+      width: 120px;
+      height: auto;
+      border-radius: 10px;
+    }
+    .item-details {
+      flex: 1;
+      margin-left: 20px;
+    }
+    .item-details h3 { margin: 0; }
+    .price {
+      font-weight: bold;
+      color: green;
+    }
+    .remove-btn {
+      background: #ff4444;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .total {
+      text-align: right;
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+    .checkout-btn {
+      display: block;
+      margin: 30px auto 0;
+      padding: 12px 25px;
+      background: #222;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .checkout-btn:hover {
+      background: #444;
+    }
+  </style>
+</head>
+<body>
+
+<header style="background: #111; color: white; padding: 5px 0;">
+  <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 20px;">
+    <h1 style="margin: 0; font-size: 24px;">
+      <img src="images/logo.png" height="35px" style="vertical-align: middle; margin-right: 8px;">
+      STYLOFIT <span style="color: #FFD700;">AI</span>
+    </h1>
+    <nav>
+      <a href="index.html" style="color: white; margin: 0 10px;">Home</a>
+      <a href="orders.html" style="color: white; margin: 0 10px;">Orders</a>
+      <a href="cart.html" style="color: white; margin: 0 10px;">Cart 🛒</a>
+    </nav>
+  </div>
+</header>
+
+<div class="cart-container" id="cart-container">
+  <h2>Your Cart</h2>
+  <div id="cart-items"></div>
+  <div class="total" id="cart-total"></div>
+  <button class="checkout-btn" onclick="window.location.href='checkout.html'">Proceed to Checkout</button>
+</div>
+
+<script>
+  function loadCart() {
+    const cartItemsContainer = document.getElementById("cart-items");
+    const cartTotal = document.getElementById("cart-total");
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let total = 0;
+
+    if (cart.length === 0) {
+      cartItemsContainer.innerHTML = "<p>Your cart is empty.</p>";
+      cartTotal.textContent = "";
+      return;
+    }
+
+    cartItemsContainer.innerHTML = "";
+    cart.forEach((item, index) => {
+      const itemDiv = document.createElement("div");
+      itemDiv.className = "cart-item";
+
+      const price = parseInt(item.price);
+      total += price;
+
+      // Detect which measurement set to show
+      let measurementHtml = "";
+      if (item.height && item.chest && item.waist) {
+        measurementHtml = `
+          <p><strong>Measurements:</strong></p>
+          <p>Length: ${item.height} cm, Chest: ${item.chest} cm, Waist: ${item.waist} cm</p>
+          <p><strong>Fit:</strong> ${item.fitMessage || "Perfect Fit"}</p>
+        `;
+      } else if (item.waist && item.length && item.hip) {
+        measurementHtml = `
+          <p><strong>Measurements:</strong></p>
+          <p>Waist: ${item.waist} cm, Length: ${item.length} cm, Hip: ${item.hip} cm</p>
+          <p><strong>Fit:</strong> ${item.fitMessage || "Perfect Fit"}</p>
+        `;
+      }
+
+      itemDiv.innerHTML = `
+        <img src="${item.image}" alt="${item.name}">
+        <div class="item-details">
+          <h3>${item.name}</h3>
+          <p class="price">₹${price}</p>
+          <p>Rating: ⭐ ${item.rating} (${item.reviews})</p>
+          ${measurementHtml}
+        </div>
+        <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+      `;
+      cartItemsContainer.appendChild(itemDiv);
+    });
+
+    cartTotal.textContent = `Total: ₹${total}`;
+  }
+
+  function removeItem(index) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.splice(index, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    loadCart();
+  }
+
+  loadCart();
+</script>
+
+</body>
+</html>

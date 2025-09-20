@@ -1,0 +1,119 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Orders - STYLOFIT AI</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    footer{
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      /* background-color: #e8dfdf; */
+      color: white;
+      text-align: center;
+      padding: 10px 0;
+      font-size: 0.9rem;
+      font-family: Arial, sans-serif;
+      z-index: 1000;
+    }
+    body {
+      background-image: url('images/boxes.jpg');
+      background-attachment: fixed;
+      background-size:cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+
+    .orders-container {
+      max-width: 610px;
+      margin-top: 30px ;
+      margin-left:450px;
+      background: white;
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.1);
+    }
+    .order-item {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      border-bottom: 1px solid #ddd;
+      padding: 15px 0;
+    }
+    .order-item img {
+      width: 80px;
+      border-radius: 10px;
+    }
+    .order-details {
+      flex: 1;
+    }
+    .order-details h4 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+    .order-details p {
+      margin: 4px 0;
+      color: #555;
+    }
+    .no-orders {
+      text-align: center;
+      color: #888;
+      font-size: 1.2rem;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      <img src="images/logo.png" alt="Logo"> STYLOFIT <span>AI</span>
+    </a>
+    <nav class="nav-right">
+      <a href="index.html">Home</a>
+      <a href="orders.html">Orders</a>
+      <a href="cart.html">Cart 🛒</a>
+    </nav>
+  </header>
+
+  <div class="orders-container" id="ordersContainer">
+    <h2>My Orders</h2>
+     
+  </div>
+
+  <footer>
+    <p>&copy;  StyloFit AI | Powered by Students 💻</p>
+  </footer>
+
+  <script>
+    const orders = JSON.parse(localStorage.getItem("orders")) || [];
+    const container = document.getElementById("ordersContainer");
+
+    if (orders.length === 0) {
+      container.innerHTML += `<p class="no-orders">You have not placed any orders yet.</p>`;
+    } else {
+      orders.reverse().forEach(order => {
+        const item = document.createElement("div");
+        item.className = "order-item";
+        item.innerHTML = `
+          <img src="${order.image}" alt="${order.name}">
+          <div class="order-details">
+            <h4>${order.name}</h4>
+             
+            <p>Total: ₹${order.total}</p>
+            <p>Status: ${order.status}</p>
+            <p>Date: ${order.date}</p>
+          
+          </div>
+        `;
+        container.appendChild(item);
+      });
+    }
+  </script> 
+
+</body>
+</html> 
+

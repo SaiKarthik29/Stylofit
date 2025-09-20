@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Product Detail - StyloFitAI</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    a { text-decoration: none; color: #222; }
+    .product-container {
+      display: flex;
+      justify-content: space-between;
+      padding: 20px;
+      margin: 40px;
+    }
+    .product-left, .product-right {
+      flex: 1;
+      padding: 20px;
+    }
+    .product-right {
+      background: #f9f9f9;
+      border-radius: 10px;
+    }
+    .product-left img {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 10px;
+    }
+    .product-info h2 { margin: 10px 0; }
+    .measurement-box input {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+    }
+    .measurement-box button {
+      padding: 10px 20px;
+      background: #222;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .measurement-box button:hover {
+      background: #444;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<header style="background: #111; padding: 10px 20px;">
+  <div style="display: flex; justify-content: space-between; align-items: center;">
+    <a href="index.html" style="display: flex; align-items: center;">
+      <img src="images/logo.png" height="30px" style="margin-right: 8px;">
+      <h2 style="color: white; margin: 0;">STYLOFIT <span style="color: #FFD700;">AI</span></h2>
+    </a>
+    <nav>
+      <a href="index.html" style="color: white; margin: 0 12px;"><b>Home</b></a>
+      <a href="orders.html" style="color: white; margin: 0 12px;"><b>Orders</b></a>
+      <a href="cart.html" style="color: white; margin: 0 12px;"><b>Cart 🛒</b></a>
+    </nav>
+  </div>
+</header>
+
+<!-- Product Details Section -->
+<div class="product-container">
+  <div class="product-left">
+    <img id="product-image" src="" alt="Product Image">
+    <div class="product-info">
+      <h2 id="product-name"></h2>
+      <p id="product-price" style="font-weight: bold;"></p>
+      <p id="product-rating"></p>
+    </div>
+    <button onclick="addToCart()">Add to Cart</button>
+  </div>
+
+  <div class="product-right">
+    <h3>Enter Your Measurements (optional)</h3>
+    <div class="measurement-box" id="measurement-box">
+      <!-- Inputs will be inserted here dynamically -->
+    </div>
+  </div>
+</div>
+
+<script>
+  const selectedProduct = JSON.parse(localStorage.getItem("selectedProduct"));
+
+  if (selectedProduct) {
+    document.getElementById("product-image").src = selectedProduct.image;
+    document.getElementById("product-name").textContent = selectedProduct.name;
+    document.getElementById("product-price").textContent = "Price: ₹" + selectedProduct.price;
+    document.getElementById("product-rating").textContent = "⭐ " + selectedProduct.rating + " | " + selectedProduct.reviews;
+  }
+
+  const measurementBox = document.getElementById("measurement-box");
+
+  function renderMeasurementInputs(category) {
+    if (category === "pant") {
+      measurementBox.innerHTML = `
+        <label>Waist (in):</label><br>
+        <input type="number" id="waist"><br>
+        <label>Length (in):</label><br>
+        <input type="number" id="length"><br>
+        <label>Hip (in):</label><br>
+        <input type="number" id="hip"><br>
+        <button onclick="checkFitAndAddPant()">Check Fit & Add to Cart</button>
+      `;
+    } else {
+      measurementBox.innerHTML = `
+        <label>Height (in):</label><br>
+        <input type="number" id="height"><br>
+        <label>Chest (in):</label><br>
+        <input type="number" id="chest"><br>
+        <label>Waist (in):</label><br>
+        <input type="number" id="waist"><br>
+        <label>Shoulder (in):</label><br>
+        <input type="number" id="shoulder"><br>
+        <button onclick="checkFitAndAdd()">Check Fit & Add to Cart</button>
+      `;
+    }
+  }
+
+  renderMeasurementInputs(selectedProduct.category);
+
+  function addToCart() {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.push(selectedProduct);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert("Product added to cart!");
+  }
+
+  function checkFitAndAdd() {
+    const height = parseInt(document.getElementById("height").value);
+    const chest = parseInt(document.getElementById("chest").value);
+    const waist = parseInt(document.getElementById("waist").value);
+    const shoulder = parseInt(document.getElementById("shoulder").value);
+
+    if (!height || !chest || !waist || !shoulder) {
+      alert("Please enter all measurements to check fit.");
+      return;
+    }
+
+    let fit = "Perfect Fit!";
+  if (height < 28 || chest < 40 || waist < 38 || shoulder < 17.5) {
+    fit = "Might be Small.";
+  } else if (height > 29 || chest > 42 || waist > 40 || shoulder > 18) {
+    fit = "Might be Medium.";
+  } else if (height > 30 || chest > 44 || waist > 42 || shoulder > 19) {
+    fit = "Might be Large.";
+  }
+
+    const sizeMultiplier = ((height + chest + waist + shoulder) - 106) * 5;
+    const extraCost = Math.max(0, Math.round(sizeMultiplier));
+    const finalPrice = selectedProduct.price + extraCost;
+
+    let updatedProduct = {
+      ...selectedProduct,
+      price: finalPrice,
+      fitMessage: fit,
+      height, chest, waist, shoulder
+    };
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.push(updatedProduct);
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert(`Fit result: ${fit}\nFinal Price: ₹${finalPrice}\nProduct added to cart.`);
+  }
+
+  function checkFitAndAddPant() {
+    const waist = parseInt(document.getElementById("waist").value);
+    const length = parseInt(document.getElementById("length").value);
+    const hip = parseInt(document.getElementById("hip").value);
+    // const bootcut = parseInt(document.getElementById("bootcut").value);
+
+    if (!waist || !length || !hip) {
+      alert("Please enter all measurements to check fit.");
+      return;
+    }
+
+    let fit = "Perfect Fit!";
+    if (length < 36 || waist < 29 || hip < 36  ) {
+      fit = "Might be Small.";
+    } else if (length > 37 || waist > 30 || hip > 37 ) {
+      fit = "Might be Medium.";
+    } else if (length > 38 || waist > 31 || hip > 38 ) {
+      fit = "Might be Large.";
+    }
+
+    const sizeMultiplier = ((waist + length + hip) - 100) * 5;
+    const extraCost = Math.max(0, Math.round(sizeMultiplier));
+    const finalPrice = selectedProduct.price + extraCost;
+
+    let updatedProduct = {
+      ...selectedProduct,
+      price: finalPrice,
+      fitMessage: fit,
+      waist, length, hip
+    };
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.push(updatedProduct);
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert(`Fit result: ${fit}\nFinal Price: ₹${finalPrice}\nProduct added to cart.`);
+  }
+</script>
+</body>
+</html>
